@@ -41,7 +41,7 @@ export const profile = {
   /**
    * Photographs, in order, from src/assets/photos/. The first is the main portrait.
    * With two or more, "previous" and "next" buttons appear under the picture.
-   * `mosaic: true` draws the photo out of small graphs that visitors can zoom into.
+   * `mosaic: true` draws the photo out of small neural networks that visitors can zoom into.
    * It works best with a square photo of one face. Set it to false for the plain photo.
    */
   photos: [

@@ -1,6 +1,6 @@
 ---
 /**
- * Redraws the portrait inside it as a mosaic of small graphs. Pointing at it,
+ * Redraws the portrait inside it as a mosaic of small neural networks. Pointing at it,
  * tapping it or pressing Enter zooms in on them. Without JavaScript, or until
  * the photograph has loaded, visitors see the plain photograph.
  */
@@ -12,9 +12,9 @@ const count = (MOSAIC_CELLS ** 2).toLocaleString('en-GB');
 <div class="mosaic" data-mosaic>
   <slot />
   <canvas aria-hidden="true"></canvas>
-  <button type="button" aria-pressed="false" aria-label="Zoom in on the graphs that make up the portrait"></button>
+  <button type="button" aria-pressed="false" aria-label="Zoom in on the neural networks that make up the portrait"></button>
 </div>
-<p class="mosaic-note" data-mosaic-note hidden>Drawn with {count} small graphs. Look closer.</p>
+<p class="mosaic-note" data-mosaic-note hidden>Made of {count} neural networks. Look closer.</p>
 
 <script>
   import { setUpMosaic } from '../lib/mosaic';

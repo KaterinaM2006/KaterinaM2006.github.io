@@ -47,9 +47,9 @@ Copy `src/content/research/_template.md`, rename it without the underscore, and 
 
 Put the file in `src/assets/photos/` and list it under `photos` in `profile.ts`, with a description. A photo named `neurips.jpg` is already listed and will appear as soon as the file is there. With two or more photos, visitors get "Previous photo" and "Next photo" buttons.
 
-### The portrait made of graphs
+### The portrait made of neural networks
 
-The main photo is redrawn in the visitor's browser as 6,400 small graphs. Hovering, tapping or pressing Enter zooms in. Replace `src/assets/photos/portrait.png` and the new photo is used automatically (a square photo works best). For the plain photo, set `mosaic: false` in `profile.ts`. The graphs are in `src/lib/graphs.ts`, and the number of tiles and the zoom are at the top of `src/lib/mosaic.ts`.
+The main photo is redrawn in the visitor's browser as 6,400 small neural networks. Hovering, tapping or pressing Enter zooms in. Replace `src/assets/photos/portrait.png` and the new photo is used automatically (a square photo works best). For the plain photo, set `mosaic: false` in `profile.ts`. The networks are in `src/lib/networks.ts`, and the number of tiles and the zoom are at the top of `src/lib/mosaic.ts`.
 
 ### Add Google Scholar
 

@@ -1,10 +1,10 @@
-import { graphs, seeded } from './graphs';
+import { networks, seeded } from './networks';
 
 /** Tiles along each side of the portrait. */
 export const MOSAIC_CELLS = 80;
 
 const DETAIL = 5; // colour samples along each side of a tile
-const ZOOM = 10;
+const ZOOM = 12;
 const SAMPLES = MOSAIC_CELLS * DETAIL;
 
 type Colour = [number, number, number];
@@ -25,8 +25,7 @@ export function setUpMosaic(root: HTMLElement) {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const random = seeded(2026);
   const tiles = Array.from({ length: MOSAIC_CELLS ** 2 }, () => ({
-    graph: graphs[Math.floor(random() * graphs.length)]!,
-    flip: random() < 0.5,
+    network: networks[Math.floor(random() * networks.length)]!,
   }));
 
   const small = document.createElement('canvas'); // the photograph, one pixel per colour sample
@@ -65,16 +64,15 @@ export function setUpMosaic(root: HTMLElement) {
     ctx.drawImage(small, -left, -top, size * scale, size * scale);
     ctx.fillStyle = 'rgb(0 8 20 / 0.16)';
     ctx.fillRect(0, 0, size, size);
-    ctx.lineWidth = tile * 0.045;
+    ctx.lineWidth = tile * 0.03;
     ctx.lineCap = 'round';
 
     for (let row = first(top); row < last(top); row++) {
       for (let column = first(left); column < last(left); column++) {
-        const { graph, flip } = tiles[row * MOSAIC_CELLS + column]!;
+        const { network } = tiles[row * MOSAIC_CELLS + column]!;
         const colour = average(column, row);
         const x0 = column * tile - left;
         const y0 = row * tile - top;
-        const place = ([x, y]: [number, number]) => [flip ? 1 - x : x, y] as const;
 
         ctx.globalAlpha = flat;
         ctx.fillStyle = mix(colour, BLACK, 0.24);
@@ -83,21 +81,28 @@ export function setUpMosaic(root: HTMLElement) {
 
         ctx.strokeStyle = mix(colour, WHITE, 0.22);
         ctx.beginPath();
-        for (const [a, b] of graph.edges) {
-          const [ax, ay] = place(graph.nodes[a]!);
-          const [bx, by] = place(graph.nodes[b]!);
+        for (const [a, b] of network.edges) {
+          const [ax, ay] = network.nodes[a]!;
+          const [bx, by] = network.nodes[b]!;
           ctx.moveTo(x0 + ax * tile, y0 + ay * tile);
           ctx.lineTo(x0 + bx * tile, y0 + by * tile);
         }
+        for (const node of network.loops) {
+          const [x, y] = network.nodes[node]!;
+          const loop = network.radius * 1.25;
+          const above = y - network.radius - loop * 0.7;
+          ctx.moveTo(x0 + (x + loop) * tile, y0 + above * tile);
+          ctx.arc(x0 + x * tile, y0 + above * tile, loop * tile, 0, 2 * Math.PI);
+        }
         ctx.stroke();
 
-        // Each node takes the colour of the photograph at that exact point.
-        for (const node of graph.nodes) {
-          const [x, y] = place(node);
+        // Each unit takes the colour of the photograph at that exact point.
+        for (const node of network.nodes) {
+          const [x, y] = node;
           const here = sample(Math.floor((column + x) * DETAIL), Math.floor((row + y) * DETAIL));
           ctx.fillStyle = mix(here, WHITE, 0.12);
           ctx.beginPath();
-          ctx.arc(x0 + x * tile, y0 + y * tile, tile * 0.1, 0, 2 * Math.PI);
+          ctx.arc(x0 + x * tile, y0 + y * tile, tile * network.radius, 0, 2 * Math.PI);
           ctx.fill();
         }
       }
