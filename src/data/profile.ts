@@ -41,10 +41,12 @@ export const profile = {
   /**
    * Photographs, in order, from src/assets/photos/. The first is the main portrait.
    * With two or more, "previous" and "next" buttons appear under the picture.
+   * `mosaic: true` draws the photo out of small graphs that visitors can zoom into.
+   * It works best with a square photo of one face. Set it to false for the plain photo.
    */
   photos: [
-    { file: 'portrait.png', alt: 'Portrait of Katerina Martinou in a tartan jacket, facing the camera.' },
-    { file: 'neurips.jpg', alt: 'Katerina Martinou presenting her poster at NeurIPS 2026 in Paris.' },
+    { file: 'portrait.png', alt: 'Portrait of Katerina Martinou in a tartan jacket, facing the camera.', mosaic: true },
+    { file: 'neurips.jpg', alt: 'Katerina Martinou presenting her poster at NeurIPS 2026 in Paris.', mosaic: false },
   ],
 
   // Used by search engines and link previews.

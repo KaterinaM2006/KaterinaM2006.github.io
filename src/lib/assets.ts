@@ -14,9 +14,9 @@ const figureFiles = import.meta.glob<{ default: ImageMetadata }>(
 );
 
 /** The photographs listed in profile.ts whose files exist. */
-export const photos = profile.photos.flatMap(({ file, alt }) => {
+export const photos = profile.photos.flatMap(({ file, alt, mosaic }) => {
   const found = photoFiles[`../assets/photos/${file}`];
-  return found ? [{ image: found.default, alt }] : [];
+  return found ? [{ image: found.default, alt, mosaic }] : [];
 });
 
 export function researchFigure(file?: string): ImageMetadata | undefined {

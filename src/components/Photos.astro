@@ -1,13 +1,17 @@
 ---
 import { Picture } from 'astro:assets';
 import { photos } from '../lib/assets';
+import Mosaic from './Mosaic.astro';
 ---
 
 {
   photos.length > 0 && (
     <div class="photos" role={photos.length > 1 ? 'group' : undefined} aria-label={photos.length > 1 ? 'Photographs' : undefined}>
-      {photos.map(({ image, alt }, i) => (
+      {photos.map(({ image, alt, mosaic }, i) => {
+        const Frame = mosaic ? Mosaic : Fragment;
+        return (
         <div class="photo" data-photo hidden={i > 0}>
+          <Frame>
           <Picture
             src={image}
             alt={alt}
@@ -18,8 +22,10 @@ import { photos } from '../lib/assets';
             loading={i === 0 ? 'eager' : 'lazy'}
             fetchpriority={i === 0 ? 'high' : 'auto'}
           />
+          </Frame>
         </div>
-      ))}
+        );
+      })}
       {photos.length > 1 && (
         <div class="photo-controls" data-photo-controls hidden>
           <button type="button" data-step="-1">Previous photo</button>

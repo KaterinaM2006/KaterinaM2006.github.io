@@ -186,6 +186,52 @@ main:focus {
   object-fit: cover;
 }
 
+.mosaic {
+  position: relative;
+  overflow: hidden;
+}
+
+.mosaic canvas,
+.mosaic button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mosaic canvas {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.mosaic.is-ready canvas {
+  opacity: 1;
+}
+
+.mosaic button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.mosaic:not(.is-ready) button {
+  display: none;
+}
+
+.mosaic:has(button:focus-visible) {
+  outline: 3px solid var(--ivory);
+  outline-offset: 3px;
+}
+
+.mosaic-note {
+  width: max-content;
+  max-width: calc(100vw - 3rem);
+  margin-top: 0.75rem;
+  color: var(--pale);
+  font-size: 0.875rem;
+}
+
 .photo-controls {
   display: flex;
   gap: 1.25rem;
@@ -479,12 +525,18 @@ figcaption {
   html {
     scroll-behavior: auto;
   }
+
+  .mosaic canvas {
+    transition: none;
+  }
 }
 
 @media print {
   .masthead nav,
   .skip,
-  .spectrum {
+  .spectrum,
+  .mosaic canvas,
+  .mosaic-note {
     display: none;
   }
 }
