@@ -1,0 +1,24 @@
+# News, newest first on the page whatever the order here.
+# `sort` only sets the order. `date` is the text shown.
+# When something has happened, change `upcoming: true` to false and reword it.
+- id: gatsby-phd
+  sort: 2027-09-01
+  date: "2027"
+  upcoming: true
+  text: PhD at the Gatsby Computational Neuroscience Unit, UCL.
+  whenConfirmed: Incoming PhD at the Gatsby Computational Neuroscience Unit, UCL.
+- id: bronstein-project
+  sort: 2027-01-01
+  date: January 2027
+  upcoming: true
+  text: Research project with [[bronstein]].
+- id: wiml-neurips-2026
+  sort: 2026-12-10
+  date: December 2026
+  upcoming: false
+  text: Presented our research at the WiML Workshop, NeurIPS 2026, Paris.
+- id: tanner-research
+  sort: 2026-08-01
+  date: August 2026
+  upcoming: false
+  text: Started research with [[tanner]] at Oxford.

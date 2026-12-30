@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Photos from '../components/Photos.astro';
+import ResearchEntry from '../components/ResearchEntry.astro';
+import Spectrum from '../components/Spectrum.astro';
+import { profile } from '../data/profile';
+import { cvUrl, photos } from '../lib/assets';
+import { personLink, withPeople, wording } from '../lib/text';
+
+const inOrder = <T extends { data: { order: number } }>(entries: T[]) =>
+  entries.sort((a, b) => a.data.order - b.data.order);
+const about = inOrder(await getCollection('about'));
+const experience = inOrder(await getCollection('experience'));
+const honours = inOrder(await getCollection('honours'));
+const research = (await getCollection('research')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const news = (await getCollection('news')).sort((a, b) => b.data.sort.valueOf() - a.data.sort.valueOf());
+
+const next = profile.phdConfirmed ? profile.next.confirmed : profile.next.unconfirmed;
+
+const contacts = [
+  { label: 'Email', href: `mailto:${profile.email}` },
+  { label: 'GitHub', href: profile.github },
+  { label: 'LinkedIn', href: profile.linkedin },
+  { label: 'Google Scholar', href: profile.scholar },
+  { label: 'Academic CV (PDF)', href: cvUrl },
+].filter((link): link is { label: string; href: string } => Boolean(link.href));
+---
+
+<Base>
+  <section class="hero" aria-labelledby="name">
+    <div class:list={['wrap', 'hero-grid', { 'no-photo': photos.length === 0 }]}>
+      <Photos />
+      <div class="hero-text">
+        <h1 id="name">{profile.name}</h1>
+        <p class="affiliation">
+          {profile.course},<br />
+          <strong>{profile.university}</strong> — {profile.college}
+        </p>
+        <p class="next">{next.before}<strong>{profile.next.emphasis}</strong>{next.after}</p>
+        <ul class="links">
+          {contacts.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <Spectrum />
+  </section>
+
+  <section class="wrap section margin-grid" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About me</h2>
+    <div class="prose about">
+      {about.map(({ data }) => <p set:html={withPeople(wording(data.text, data.whenConfirmed))} />)}
+    </div>
+  </section>
+
+  <section class="wrap section research" id="research" aria-labelledby="research-title">
+    <h2 id="research-title">Selected research</h2>
+    {research.map((entry) => <ResearchEntry entry={entry} />)}
+  </section>
+
+  <section class="wrap section margin-grid" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Research experience</h2>
+    <ul class="dated">
+      {
+        experience.map(({ data }) => {
+          const confirmed = profile.phdConfirmed && data.whenConfirmed;
+          const status = confirmed ? 'upcoming' : data.status;
+          return (
+            <li>
+              <p class="date">
+                {data.dates}
+                {status === 'upcoming' && <span class="flag">Upcoming</span>}
+                {status === 'unconfirmed' && <span class="flag">To be confirmed</span>}
+              </p>
+              <div>
+                <h3>{data.organisation}</h3>
+                <p class="role">{wording(data.role, data.whenConfirmed)}</p>
+                {data.supervisor && (
+                  <p class="supervisor">
+                    {status === 'unconfirmed' ? 'Proposed supervisor' : 'Supervisor'}:{' '}
+                    <Fragment set:html={personLink(data.supervisor)} />
+                  </p>
+                )}
+                {data.description && <p class="detail">{data.description}</p>}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <section class="wrap section margin-grid" id="news" aria-labelledby="news-title">
+    <h2 id="news-title">Recent news</h2>
+    <ol class="dated timeline">
+      {
+        news.map(({ data }) => (
+          <li class={data.upcoming ? 'is-upcoming' : 'is-done'}>
+            <p class="date">{data.date}</p>
+            <p>
+              {data.upcoming && (
+                <span class="flag">{data.whenConfirmed && !profile.phdConfirmed ? 'To be confirmed' : 'Upcoming'}:</span>
+              )}{' '}
+              <Fragment set:html={withPeople(wording(data.text, data.whenConfirmed))} />
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap section margin-grid" id="honours" aria-labelledby="honours-title">
+    <h2 id="honours-title">Selected honours</h2>
+    <ul class="dated honours">
+      {
+        honours.map(({ data }) => (
+          <li>
+            <p class="date">{data.year}</p>
+            <p><strong>{data.award}</strong>, {data.competition}{data.place && <span class="place">, {data.place}</span>}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

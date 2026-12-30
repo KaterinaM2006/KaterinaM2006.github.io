@@ -1,0 +1,48 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { publishedNotes } from '../../lib/assets';
+
+// Builds /notes/ and one page per note. With no published notes it builds nothing.
+export async function getStaticPaths() {
+  const notes = await publishedNotes();
+  if (notes.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: { note: undefined, notes } },
+    ...notes.map((note) => ({ params: { slug: note.id }, props: { note, notes } })),
+  ];
+}
+
+const { note, notes } = Astro.props;
+const Content = note ? (await render(note)).Content : undefined;
+const format = (date: Date) =>
+  date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Base title={note ? note.data.title : 'Notes'} description={note?.data.summary}>
+  {
+    note && Content ? (
+      <article class="wrap section note prose">
+        <h1>{note.data.title}</h1>
+        <p class="date"><time datetime={note.data.date.toISOString().slice(0, 10)}>{format(note.data.date)}</time></p>
+        <Content />
+        <p><a href="/notes/">All notes</a></p>
+      </article>
+    ) : (
+      <section class="wrap section note">
+        <h1>Notes</h1>
+        <ul class="dated">
+          {notes.map(({ id, data }) => (
+            <li>
+              <p class="date">{format(data.date)}</p>
+              <div>
+                <h2><a href={`/notes/${id}/`}>{data.title}</a></h2>
+                {data.summary && <p class="detail">{data.summary}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>

@@ -1,0 +1,55 @@
+---
+import { Picture } from 'astro:assets';
+import { photos } from '../lib/assets';
+---
+
+{
+  photos.length > 0 && (
+    <div class="photos" role={photos.length > 1 ? 'group' : undefined} aria-label={photos.length > 1 ? 'Photographs' : undefined}>
+      {photos.map(({ image, alt }, i) => (
+        <div class="photo" data-photo hidden={i > 0}>
+          <Picture
+            src={image}
+            alt={alt}
+            formats={['avif', 'webp']}
+            fallbackFormat="jpg"
+            widths={[320, 480, 640, 794]}
+            sizes="(max-width: 47.99rem) 17rem, 21rem"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+          />
+        </div>
+      ))}
+      {photos.length > 1 && (
+        <div class="photo-controls" data-photo-controls hidden>
+          <button type="button" data-step="-1">Previous photo</button>
+          <button type="button" data-step="1">Next photo</button>
+          <span class="visually-hidden" aria-live="polite" data-photo-status />
+        </div>
+      )}
+    </div>
+  )
+}
+
+{
+  photos.length > 1 && (
+    <script>
+      const group = document.querySelector('.photos');
+      const items = [...(group?.querySelectorAll<HTMLElement>('[data-photo]') ?? [])];
+      const controls = group?.querySelector<HTMLElement>('[data-photo-controls]');
+      const status = group?.querySelector<HTMLElement>('[data-photo-status]');
+      let current = 0;
+
+      if (controls && items.length > 1) {
+        controls.hidden = false;
+        controls.addEventListener('click', (event) => {
+          const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-step]');
+          if (!button) return;
+          current = (current + Number(button.dataset.step) + items.length) % items.length;
+          items.forEach((item, i) => (item.hidden = i !== current));
+          if (status) status.textContent = `Photo ${current + 1} of ${items.length}`;
+        });
+      }
+    </script>
+  )
+}

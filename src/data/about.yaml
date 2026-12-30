@@ -1,0 +1,26 @@
+# The "About me" section, one item per paragraph.
+# `whenConfirmed` replaces `text` once phdConfirmed is true in profile.ts.
+# [[tanner]], [[bronstein]] and [[gretton]] become links (see people.ts).
+- id: p1
+  text: >-
+    I am a Mathematics and Computer Science undergraduate at Pembroke College,
+    University of Oxford, graduating in 2027. I am currently conducting research
+    with [[tanner]] at the Mathematical Institute. In 2027 I hope to join the
+    Gatsby Computational Neuroscience Unit at UCL as a PhD student under the
+    supervision of [[gretton]], subject to confirmation.
+  whenConfirmed: >-
+    I am a Mathematics and Computer Science undergraduate at Pembroke College,
+    University of Oxford, graduating in 2027. I am currently conducting research
+    with [[tanner]] at the Mathematical Institute and will join the Gatsby
+    Computational Neuroscience Unit at UCL as a PhD student under the supervision
+    of [[gretton]] in 2027.
+- id: p2
+  text: >-
+    My research interests lie in the theoretical foundations of machine learning
+    and the development of new learning algorithms and architectures, particularly
+    in causal inference, reinforcement learning, world models, and graph neural
+    networks.
+- id: p3
+  text: >-
+    In January 2027, I will also begin a research project with [[bronstein]] in
+    the area of graph neural networks.

@@ -1,0 +1,26 @@
+# Selected honours, in the order shown. Taken from the CV.
+# `place` is optional: leave it out if it is not confirmed.
+- id: usaco
+  year: 2021/22
+  award: Gold Division qualification
+  competition: USA Computing Olympiad (USACO)
+- id: imc
+  year: "2019"
+  award: Silver medal
+  competition: International Mathematics Competition (IMC)
+  place: South Africa
+- id: iom
+  year: "2019"
+  award: Bronze medal
+  competition: International Olympiad of Metropolises
+  place: Russia
+- id: wmtc
+  year: "2018"
+  award: Silver medal
+  competition: World Mathematics Team Championship (WMTC)
+  place: Bulgaria
+- id: wmi
+  year: "2018"
+  award: Bronze medal
+  competition: World Mathematics Invitational (WMI)
+  place: South Korea

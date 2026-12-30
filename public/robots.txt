@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://katerinam2006.github.io/sitemap-index.xml

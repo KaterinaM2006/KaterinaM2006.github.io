@@ -1,0 +1,27 @@
+---
+/**
+ * The line drawing at the foot of the introduction: a set of evenly spaced lines
+ * in which one stays level and the rest sink to the baseline. It is an ornament
+ * that echoes rank collapse, not a plot of data, so it is hidden from screen readers.
+ */
+const W = 1200;
+const H = 120;
+const count = 13;
+const top = 6;
+
+const lines = Array.from({ length: count }, (_, k) => {
+  if (k === 0) return `M0 ${top}H${W}`;
+  const start = top + ((H - top) * k) / count;
+  const rate = 2.2 + k * 0.42;
+  const points = Array.from({ length: 61 }, (_, i) => {
+    const t = i / 60;
+    const y = H - (H - start) * Math.exp(-rate * t * t * 2.4);
+    return `${(t * W).toFixed(0)} ${y.toFixed(1)}`;
+  });
+  return `M${points.join('L')}`;
+});
+---
+
+<svg class="spectrum" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  {lines.map((d) => <path d={d} vector-effect="non-scaling-stroke" />)}
+</svg>

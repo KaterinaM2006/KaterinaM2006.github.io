@@ -1,0 +1,51 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { profile } from '../data/profile';
+import { researchFigure } from '../lib/assets';
+
+interface Props {
+  entry: CollectionEntry<'research'>;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const figure = researchFigure(data.figure);
+const { Content } = await render(entry);
+---
+
+<article class:list={['paper', { 'has-figure': figure }]}>
+  <header class="paper-head">
+    <p class="venue"><strong>{data.venue}</strong> {data.venueDetail && <span>{data.venueDetail}</span>}</p>
+    <h3>{data.title}</h3>
+    <p class="authors">
+      {
+        data.authors.map((author, i) => (
+          <>
+            {i > 0 && ', '}
+            {author === profile.name ? <strong>{author}</strong> : author}
+          </>
+        ))
+      }
+    </p>
+  </header>
+  <div class="paper-body">
+    <p class="paper-status"><strong>{data.type}.</strong> {data.status}</p>
+    <Content />
+    {
+      data.links.length > 0 && (
+        <ul class="links">
+          {data.links.map(({ label, url }) => <li><a href={url}>{label}</a></li>)}
+        </ul>
+      )
+    }
+  </div>
+  {
+    figure && (
+      <figure>
+        <Image src={figure} alt={data.figureAlt ?? ''} loading="lazy" />
+        {data.figureCaption && <figcaption>{data.figureCaption}</figcaption>}
+      </figure>
+    )
+  }
+</article>

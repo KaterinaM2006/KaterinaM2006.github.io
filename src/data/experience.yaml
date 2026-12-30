@@ -1,0 +1,26 @@
+# Research experience, in the order shown.
+# status: current | upcoming | unconfirmed | past
+# An unconfirmed PhD becomes "Incoming PhD student" when phdConfirmed is true in profile.ts.
+- id: mathematical-institute
+  organisation: Mathematical Institute, University of Oxford
+  role: Undergraduate Researcher
+  dates: August 2026–Present
+  status: current
+  supervisor: tanner
+  description: >-
+    Research on spectral properties of graph attention networks, rank collapse and
+    mathematically motivated architectural corrections.
+- id: oxford-gnn-project
+  organisation: University of Oxford
+  role: Research project
+  dates: January 2027
+  status: upcoming
+  supervisor: bronstein
+  description: Graph neural networks. Specific research direction to be confirmed.
+- id: gatsby
+  organisation: Gatsby Computational Neuroscience Unit, UCL
+  role: Prospective PhD student
+  dates: "2027"
+  status: unconfirmed
+  supervisor: gretton
+  whenConfirmed: Incoming PhD student
