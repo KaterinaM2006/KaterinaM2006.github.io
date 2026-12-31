@@ -1,7 +1,7 @@
 import { networks, seeded } from './networks';
 
 /** Tiles along each side of the portrait. */
-export const MOSAIC_CELLS = 80;
+const MOSAIC_CELLS = 80;
 
 const DETAIL = 5; // colour samples along each side of a tile
 const ZOOM = 12;
@@ -21,7 +21,6 @@ export function setUpMosaic(root: HTMLElement) {
   const context = canvas?.getContext('2d');
   if (!photo || !canvas || !button || !context) return;
 
-  const note = root.parentElement?.querySelector<HTMLElement>('[data-mosaic-note]');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const random = seeded(2026);
   const tiles = Array.from({ length: MOSAIC_CELLS ** 2 }, () => ({
@@ -177,7 +176,6 @@ export function setUpMosaic(root: HTMLElement) {
     new ResizeObserver(resize).observe(root);
     resize();
     root.classList.add('is-ready');
-    if (note) note.hidden = false;
 
     // A mouse zooms by hovering. A tap or the keyboard switches the zoom on and off.
     let touched = false;

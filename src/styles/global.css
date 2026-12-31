@@ -224,14 +224,6 @@ main:focus {
   outline-offset: 3px;
 }
 
-.mosaic-note {
-  width: max-content;
-  max-width: calc(100vw - 3rem);
-  margin-top: 0.75rem;
-  color: var(--pale);
-  font-size: 0.875rem;
-}
-
 .photo-controls {
   display: flex;
   gap: 1.25rem;
@@ -535,8 +527,7 @@ figcaption {
   .masthead nav,
   .skip,
   .spectrum,
-  .mosaic canvas,
-  .mosaic-note {
+  .mosaic canvas {
     display: none;
   }
 }
