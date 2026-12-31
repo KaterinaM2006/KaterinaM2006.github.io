@@ -17,9 +17,9 @@ figureCaption: >-
 links:
   # Only add links you have opened and checked. Leave out anything not public yet.
   - label: Project page
-    url: https://katerinam2006.github.io/rank-collapse-in-graph-attention-networks-at-initialisation/
+    url: https://katerinamartinou.com/rank-collapse-in-graph-attention-networks-at-initialisation/
   - label: Poster (PDF)
-    url: https://katerinam2006.github.io/rank-collapse-in-graph-attention-networks-at-initialisation/assets/poster.pdf
+    url: https://katerinamartinou.com/rank-collapse-in-graph-attention-networks-at-initialisation/assets/poster.pdf
   - label: Workshop website
     url: https://www.wiml.org/events/wiml-workshop-neurips-2026-%7C-paris-france
 ---
