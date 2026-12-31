@@ -12,12 +12,14 @@ const { entry } = Astro.props;
 const { data } = entry;
 const figure = researchFigure(data.figure);
 const { Content } = await render(entry);
+// The title links to the project page, when the paper has one.
+const projectPage = data.links.find(({ label }) => label === 'Project page')?.url;
 ---
 
 <article class:list={['paper', { 'has-figure': figure }]}>
   <header class="paper-head">
     <p class="venue"><strong>{data.venue}</strong> {data.venueDetail && <span>{data.venueDetail}</span>}</p>
-    <h3>{data.title}</h3>
+    <h3>{projectPage ? <a href={projectPage}>{data.title}</a> : data.title}</h3>
     <p class="authors">
       {
         data.authors.map((author, i) => (

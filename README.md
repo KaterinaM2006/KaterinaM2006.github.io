@@ -41,7 +41,7 @@ In `src/data/profile.ts`, change `phdConfirmed: false` to `true`. The introducti
 
 ### Add a paper
 
-Copy `src/content/research/_template.md`, rename it without the underscore, and fill it in. Put its figure in `src/assets/research/`. Add only links that are public.
+Copy `src/content/research/_template.md`, rename it without the underscore, and fill it in. Put its figure in `src/assets/research/`. Add only links that are public. A link labelled `Project page` also makes the paper’s title clickable.
 
 ### Add a photo
 
