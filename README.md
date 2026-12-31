@@ -1,4 +1,4 @@
-# katerinam2006.github.io
+# katerinamartinou.com
 
 Personal academic website of Katerina Martinou. Static site built with Astro and TypeScript.
 
@@ -75,7 +75,11 @@ Copy `src/content/notes/_template.md`, rename it without the underscore, and set
 2. In **Settings > Pages**, set **Source** to **GitHub Actions**.
 3. In the **Actions** tab, open **Deploy website** and choose **Run workflow**.
 
-The site appears at <https://katerinam2006.github.io>. After that, every push to `main` publishes automatically.
+The site is at <https://katerinamartinou.com>. Every push to `main` publishes automatically.
+
+### The domain
+
+`katerinamartinou.com` is registered with Porkbun and renews yearly. **If it lapses, the site goes offline**, so keep auto-renew on. The address is set in **Settings > Pages > Custom domain** here, and Porkbun's DNS points it to GitHub Pages. The old `katerinam2006.github.io` address redirects to it, which keeps the QR code on the NeurIPS poster working.
 
 ### Vercel
 

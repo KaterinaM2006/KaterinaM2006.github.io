@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://katerinam2006.github.io/sitemap-index.xml
+Sitemap: https://katerinamartinou.com/sitemap-index.xml
